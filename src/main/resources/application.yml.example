@@ -1,0 +1,16 @@
+spring:
+datasource:
+url: jdbc:postgresql://localhost:5432/reservation_db
+username: postgres
+password: your_password
+driver-class-name: org.postgresql.Driver
+
+mybatis:
+mapper-locations: classpath:mapper/*.xml
+type-aliases-package: com.kms.reservation.domain
+configuration:
+map-underscore-to-camel-case: true
+
+jwt:
+secret: your-secret-key-must-be-at-least-32-characters-long
+expiration: 86400000
