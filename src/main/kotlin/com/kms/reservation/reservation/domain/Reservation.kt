@@ -11,6 +11,7 @@ data class Reservation(
     val status: ReservationStatus = ReservationStatus.PENDING,
     val createdAt: LocalDateTime = LocalDateTime.now(),
     val updatedAt: LocalDateTime = LocalDateTime.now(),
+    val reservedAt: LocalDateTime = LocalDateTime.now(),
 )
 
 enum class ReservationStatus {
