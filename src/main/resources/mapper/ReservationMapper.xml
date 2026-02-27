@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org.//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.kms.reservation.reservation.mapper.ReservationMapper">
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO reservation (user_id, product_id, status, reserved_At)
+        VALUES (#{userId}, #{productId}, #{status}, #{reservedAt})
+    </insert>
+
+    <select id="findByUuid" resultType="com.kms.reservation.reservation.domain.Reservation">
+        SELECT * FROM reservations WHERE uuid = #{uuid}
+    </select>
+
+    <select id="findByUserId" resultType="com.kms.reservation.reservation.domain.Reservation">
+        SELECT * FROM reservations WHERE user_id = #{userId}
+    </select>
+
+    <update id="updateStatus">
+        UPDATE reservations
+        SET status = #{status}, updated_at = NOW()
+        WHERE id = #{id}
+    </update>
+
+</mapper>
